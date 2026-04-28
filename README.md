@@ -1,5 +1,3 @@
-Here is a complete README text file for your Age Calculator web app, written to be both developer-friendly and packed with SEO value for your project repository or documentation.
-```markdown
 # 🧮 Precision Age Calculator | Modern UI/UX Tool
 
 ![Version](https://img.shields.io/badge/version-2.0.0-blue)
