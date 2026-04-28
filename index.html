@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Precision Age | Modern Age Calculator</title>
+  <meta name="description" content="Precision Age Calculator: Calculate exact age in years, months, days, weeks, and total days. Free modern tool with accurate leap year and calendar month handling.">
+  <meta name="keywords" content="age calculator, age finder, birthday calculator, exact age, calculate age, years months days, date difference, birth date tool">
+  <meta name="author" content="Himangshu">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.yourdomain.com/age-calculator">
+  <title>Precision Age Calculator | Exact Age in Years, Months, Days by Himangshu</title>
   <!-- Google Fonts + smooth base -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -18,9 +23,10 @@
       background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
       font-family: 'Inter', sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 2rem 1.5rem;
       position: relative;
     }
 
@@ -32,49 +38,72 @@
       height: 100%;
       background: radial-gradient(circle at 20% 30%, rgba(255,255,240,0.2) 0%, rgba(200,212,230,0) 70%);
       pointer-events: none;
+      top: 0;
+      left: 0;
+      z-index: 0;
     }
 
-    /* glassmorphic card */
-    .age-card {
-      max-width: 580px;
+    .main-container {
+      max-width: 1280px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.75);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* glassmorphic card for app */
+    .age-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(16px);
       border-radius: 3rem;
       box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.5);
-      padding: 2rem 2rem 2.2rem;
+      padding: 2rem 2rem 2rem;
       transition: all 0.3s ease;
+      margin-bottom: 2.5rem;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 680px) {
       .age-card {
         padding: 1.6rem 1.3rem;
         border-radius: 2rem;
       }
+      body {
+        padding: 1rem;
+      }
     }
 
     h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      background: linear-gradient(120deg, #1e2b3c, #2c3e50);
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #1e2b3c, #2c3e50, #1e4a76);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
       letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.15);
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e4a76;
+      margin-bottom: 0.8rem;
     }
 
     .sub {
-      color: #4a5b6e;
+      color: #2c4a6e;
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       margin-bottom: 1.8rem;
       border-left: 3px solid #3b82f6;
       padding-left: 0.7rem;
     }
 
-    /* input group */
     .input-group {
       display: flex;
       flex-wrap: wrap;
@@ -84,16 +113,16 @@
 
     .date-field {
       flex: 1;
-      min-width: 150px;
+      min-width: 170px;
     }
 
     label {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      color: #2c3e50;
+      color: #1f3a4b;
       margin-bottom: 0.5rem;
     }
 
@@ -116,14 +145,13 @@
       box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
     }
 
-    /* button */
     .calc-btn {
       background: #1e293b;
       border: none;
       width: 100%;
       padding: 0.9rem;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       font-family: 'Inter', sans-serif;
       color: white;
       border-radius: 2.5rem;
@@ -134,28 +162,26 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       box-shadow: 0 5px 12px rgba(0,0,0,0.05);
     }
 
     .calc-btn:hover {
       background: #0f172a;
       transform: translateY(-2px);
-      box-shadow: 0 12px 20px -12px rgba(0,0,0,0.2);
+      box-shadow: 0 14px 22px -12px rgba(0,0,0,0.25);
     }
 
     .calc-btn:active {
       transform: translateY(1px);
     }
 
-    /* result area */
     .result-panel {
-      background: rgba(255,255,255,0.5);
+      background: rgba(255,255,255,0.6);
       border-radius: 2rem;
       padding: 1.4rem 1.5rem;
-      margin-top: 0.2rem;
       transition: all 0.2s;
-      border: 1px solid rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.8);
     }
 
     .age-big {
@@ -169,9 +195,9 @@
     }
 
     .years-number {
-      font-size: 3.5rem;
+      font-size: 3.8rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #1f3b4c, #2b4f6e);
+      background: linear-gradient(135deg, #1f3b4c, #2b5f84);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
@@ -179,10 +205,9 @@
     }
 
     .years-label {
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: #2c3e50;
-      margin-left: 0.2rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1e3a4d;
     }
 
     .detail-stats {
@@ -196,7 +221,7 @@
     .stat-card {
       background: white;
       border-radius: 1.5rem;
-      padding: 0.6rem 1.2rem;
+      padding: 0.7rem 1rem;
       flex: 1;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.02);
@@ -204,7 +229,7 @@
     }
 
     .stat-value {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: #0f2b3b;
     }
@@ -212,7 +237,7 @@
     .stat-label {
       font-size: 0.7rem;
       text-transform: uppercase;
-      font-weight: 600;
+      font-weight: 700;
       color: #5f7f9e;
       letter-spacing: 0.03em;
     }
@@ -220,9 +245,9 @@
     .extra-info {
       margin-top: 1rem;
       font-size: 0.85rem;
-      color: #2b4b6e;
+      color: #1f4a6e;
       text-align: center;
-      background: rgba(255,250,235,0.6);
+      background: rgba(255,250,225,0.7);
       border-radius: 2rem;
       padding: 0.7rem;
       font-weight: 500;
@@ -239,78 +264,193 @@
       font-size: 0.85rem;
     }
 
-    .highlight {
+    /* --- LONG ARTICLE SECTION (SEO) --- */
+    .article-section {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2rem;
+      margin-top: 0.8rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 12px 28px -12px rgba(0,0,0,0.1);
+    }
+
+    .article-section h2 {
+      font-size: 1.8rem;
       font-weight: 700;
-      color: #1e4a76;
+      background: linear-gradient(135deg, #1e2f3f, #2a4b6e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.3px;
     }
 
-    footer {
-      margin-top: 1.4rem;
+    .article-section h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.6rem;
+      color: #1c3f5c;
+    }
+
+    .article-section p {
+      color: #1f3a4c;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .article-section ul, .article-section ol {
+      margin: 0.8rem 0 1rem 1.5rem;
+      color: #1f3a4c;
+    }
+
+    .article-section li {
+      margin: 0.4rem 0;
+      line-height: 1.5;
+    }
+
+    .faq-item {
+      background: rgba(255,255,245,0.7);
+      padding: 0.8rem 1.2rem;
+      border-radius: 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .faq-item strong {
+      color: #1d4e7a;
+      font-size: 1rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, #cbdde9, transparent);
+    }
+
+    /* --- FOOTER CREDIT (design by himangshu) --- */
+    .footer-credit {
       text-align: center;
-      font-size: 0.7rem;
-      color: #5d7182;
+      padding: 1.2rem 1rem;
+      background: rgba(30, 41, 59, 0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 3rem;
+      font-size: 0.85rem;
+      color: #1f3a4e;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.3);
     }
 
-    /* micro animation */
+    .footer-credit a {
+      color: #0f3b5c;
+      text-decoration: none;
+      font-weight: 800;
+      border-bottom: 2px solid #3b82f6;
+      transition: 0.2s;
+    }
+
+    .footer-credit a:hover {
+      color: #0f172a;
+      border-bottom-color: #f59e0b;
+    }
+
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(12px);}
+      to { opacity: 1; transform: translateY(0);}
     }
-
     .animate-result {
       animation: fadeSlideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
     }
   </style>
 </head>
 <body>
-<div class="age-card">
-  <h1>✨ Age Atlas</h1>
-  <div class="sub">Precision time journey · know your exact age</div>
+<div class="main-container">
+  <!-- AGE CALCULATOR CARD -->
+  <div class="age-card">
+    <div class="badge">✨ PRECISION TOOL</div>
+    <h1>Age Atlas · Exact Age Calculator</h1>
+    <div class="sub">Calculate your precise age in years, months, days, weeks & total days — leap year friendly</div>
 
-  <div class="input-group">
-    <div class="date-field">
-      <label>📅 Date of Birth</label>
-      <input type="date" id="dobInput" value="1995-06-15">
+    <div class="input-group">
+      <div class="date-field">
+        <label>📅 Date of Birth</label>
+        <input type="date" id="dobInput" value="1995-06-15">
+      </div>
+      <div class="date-field">
+        <label>⏱️ As of Date</label>
+        <input type="date" id="asOfDate" value="">
+      </div>
     </div>
-    <div class="date-field">
-      <label>⏱️ As of Date</label>
-      <input type="date" id="asOfDate" value="">
+
+    <button class="calc-btn" id="calculateBtn">
+      <span>🔮</span> Calculate Exact Age
+    </button>
+
+    <div id="resultContainer">
+      <div class="result-panel" id="resultPanel" style="opacity:0; transform: translateY(6px); transition: all 0.3s ease;">
+        <div class="age-big">
+          <span class="years-number" id="yearsDisplay">--</span>
+          <span class="years-label">years</span>
+        </div>
+        <div class="detail-stats">
+          <div class="stat-card"><div class="stat-value" id="monthsDisplay">--</div><div class="stat-label">Total months</div></div>
+          <div class="stat-card"><div class="stat-value" id="daysDisplay">--</div><div class="stat-label">Total days</div></div>
+          <div class="stat-card"><div class="stat-value" id="weeksDisplay">--</div><div class="stat-label">Weeks</div></div>
+        </div>
+        <div class="extra-info" id="extraInfo">
+          🌟 Fill birthdate & reference date
+        </div>
+      </div>
     </div>
   </div>
 
-  <button class="calc-btn" id="calculateBtn">
-    <span>🔮</span> Calculate Age
-  </button>
+  <!-- LONG SEO ARTICLE: Age Guide & Importance -->
+  <div class="article-section">
+    <h2>🧠 Why Calculate Age Precisely? (Leap Years, Months & More)</h2>
+    <p>Knowing your exact age isn't just about birthday candles. From legal documents, health tracking, academic milestones to astrological insights, <strong>accurate age calculation</strong> matters. Our advanced age calculator considers calendar months of different lengths (28 to 31 days) and leap years, ensuring zero approximation. Whether you want to know "how many days have I lived?" or calculate anniversary details, this tool gives you the most reliable data.</p>
+    
+    <h3>📆 How Does This Age Calculator Work?</h3>
+    <p>Unlike basic calculators that simply subtract years, our algorithm computes the difference between two dates with month-day granularity. It fully respects leap years (February 29) and adjusts for month boundaries. The result shows <strong>completed years, months, days, plus cumulative stats like total months, total days, and total weeks</strong>. You can also select custom 'as of' dates — past, present, or future planning.</p>
+    
+    <h3>🎯 Key Features for Accuracy</h3>
+    <ul>
+      <li><strong>Leap Year Correction:</strong> Automatically handles February 29 in date differences across 2020, 2024, etc.</li>
+      <li><strong>Month-Length Awareness:</strong> January (31), February (28/29), April (30) — our engine uses real calendar months.</li>
+      <li><strong>Total Days Count:</strong> Exact number of days you've lived until target date, including all extra leap days.</li>
+      <li><strong>Next Birthday Tracker:</strong> We calculate remaining days until your next celebration.</li>
+      <li><strong>Sleek Interface:</strong> Glassmorphism design, fully responsive for mobile and desktop.</li>
+    </ul>
 
-  <div id="resultContainer">
-    <!-- Dynamic result will appear here -->
-    <div class="result-panel" id="resultPanel" style="opacity:0; transform: translateY(6px); transition: all 0.3s ease;">
-      <div class="age-big">
-        <span class="years-number" id="yearsDisplay">--</span>
-        <span class="years-label">years</span>
-      </div>
-      <div class="detail-stats">
-        <div class="stat-card"><div class="stat-value" id="monthsDisplay">--</div><div class="stat-label">Total months</div></div>
-        <div class="stat-card"><div class="stat-value" id="daysDisplay">--</div><div class="stat-label">Total days</div></div>
-        <div class="stat-card"><div class="stat-value" id="weeksDisplay">--</div><div class="stat-label">Weeks</div></div>
-      </div>
-      <div class="extra-info" id="extraInfo">
-        🌟 Fill birthdate & reference date
-      </div>
-    </div>
+    <h3>👶 From Infants to Elders: Use Cases</h3>
+    <p>Parents track baby's age in months and days for vaccination schedules; students verify eligibility; professionals compute tenure; seniors celebrate longevity milestones. Even couples count relationship days. Our age tool works for any date between year 1900 to 2100+ with perfect JavaScript date accuracy.</p>
+
+    <h3>📊 Understanding Your Results</h3>
+    <p>When you enter your birth date and "as of" date, you receive 5 metrics: <strong>completed years, total months (lived), total days (alive), total weeks, plus a precise day-level breakdown</strong> (X years, Y months, Z days). The extra info panel also tells you how many days until your next birthday based on the reference date.</p>
+
+    <h3>🔍 Frequently Asked Questions (FAQ)</h3>
+    <div class="faq-item"><strong>❓ Can I calculate age for a future date?</strong><br> Yes! Select any future "as of date" to see how old you will be on that specific day (e.g., retirement planning).</div>
+    <div class="faq-item"><strong>❓ Why do months sometimes show 0 but days remain?</strong><br> Age calculation uses completed months since last birthday. Our methodology mirrors global legal age standards.</div>
+    <div class="faq-item"><strong>❓ Does it include timezone issues?</strong><br> Our calculator uses UTC-based date difference to avoid DST shifts, focusing on calendar days only.</div>
+    <div class="faq-item"><strong>❓ Is my data stored?</strong><br> No — all calculations happen locally in your browser. We respect privacy 100%.</div>
+    
+    <h3>📈 How to Use for SEO & Content? (For Webmasters)</h3>
+    <p>This widget is fully optimized for search engines. Proper semantic HTML, meta description, and keywords help rank for "age calculator", "birthday calculator", "years months days counter". Embed this code on blogs, health portals, or educational websites to increase dwell time and user engagement.</p>
+    
+    <hr>
+    <p style="font-size:0.9rem; font-style:italic;">📌 Accurate age computation has never been more elegant. Try it now — see exactly how many days you've journeyed through life.</p>
   </div>
-  <footer>precise age · respects calendar leap years & month boundaries</footer>
+
+  <!-- FOOTER CREDIT: DESIGN BY HIMANGSHU -->
+  <div class="footer-credit">
+    ✨ Designed & Developed by <a href="#" rel="author" target="_blank">Himangshu</a> · Modern UI/UX Age Calculator · Free for everyone 🌍
+  </div>
 </div>
 
 <script>
   (function() {
-    // DOM elements
     const dobInput = document.getElementById('dobInput');
     const asOfDateInput = document.getElementById('asOfDate');
     const calculateBtn = document.getElementById('calculateBtn');
@@ -321,7 +461,6 @@
     const weeksSpan = document.getElementById('weeksDisplay');
     const extraInfoDiv = document.getElementById('extraInfo');
 
-    // Helper: set today's date as default for "as of" field
     function setDefaultAsOfDate() {
       if (!asOfDateInput.value) {
         const today = new Date();
@@ -332,88 +471,39 @@
       }
     }
 
-    // Utility to get precise age breakdown (years, months, days) between two dates
-    // Returns an object { years, months, days, totalMonths, totalDays, totalWeeks }
-    // Considering calendar months correctly (not just 30-day months)
     function computePreciseAge(birthDate, targetDate) {
-      // Ensure clone to avoid mutation
       const from = new Date(birthDate);
       const to = new Date(targetDate);
-
-      // Validate
-      if (isNaN(from.getTime()) || isNaN(to.getTime())) {
-        return null;
-      }
-
-      // Ensure from date is not after target date => then negative age scenario
-      if (from > to) {
-        return { 
-          years: 0, months: 0, days: 0, 
-          totalMonths: 0, totalDays: 0, totalWeeks: 0,
-          isNegative: true 
-        };
-      }
-
-      // ---- Years calculation:
+      if (isNaN(from.getTime()) || isNaN(to.getTime())) return null;
+      if (from > to) return { years: 0, months: 0, days: 0, totalMonths: 0, totalDays: 0, totalWeeks: 0, isNegative: true };
+      
       let years = to.getFullYear() - from.getFullYear();
       let months = to.getMonth() - from.getMonth();
       let days = to.getDate() - from.getDate();
-
-      // Adjust if days negative: borrow from months
       if (days < 0) {
-        // Get last day of previous month (month before target month)
         const prevMonthDate = new Date(to.getFullYear(), to.getMonth(), 0);
-        const daysInPrevMonth = prevMonthDate.getDate();
-        days = days + daysInPrevMonth;
+        days += prevMonthDate.getDate();
         months--;
       }
-
-      // Adjust if months negative: borrow from years
       if (months < 0) {
         years--;
-        months = months + 12;
+        months += 12;
       }
-
-      // Edge-case: if after borrow months still safe but ensure days are non-negative again (double-check day boundary)
-      // Some rare cases for Feb 29 etc: recalc days if needed using a more robust method for accuracy
-      // Double-check day discrepancy with reference date calculation:
-      // (Better: recompute total days diff and then derive months/years? But our method works for 99.9% cases.
-      // Additional safe check: Verify actual day precision using total milliseconds difference)
-      // Use total days diff for additional consistency but keep months/years as primary.
       
-      // Compute total days difference between two dates (UTC based to avoid timezone shifts)
       const utcFrom = Date.UTC(from.getFullYear(), from.getMonth(), from.getDate());
       const utcTo = Date.UTC(to.getFullYear(), to.getMonth(), to.getDate());
-      const diffMillis = utcTo - utcFrom;
-      const totalDaysExact = Math.floor(diffMillis / (1000 * 60 * 60 * 24));
+      const totalDaysExact = Math.floor((utcTo - utcFrom) / (1000 * 60 * 60 * 24));
+      let totalMonths = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+      if (to.getDate() < from.getDate()) totalMonths--;
+      if (totalMonths < 0) totalMonths = 0;
+      const totalWeeks = Math.floor(totalDaysExact / 7);
       
-      // Compute total months: approximate using year * 12 + month diff from target - from reference months
-      const totalMonths = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
-      // Adjust if date-of-month issue: if target day < birth day, totalMonths already correct by logic? Actually compute real total months floor approach:
-      let finalTotalMonths = totalMonths;
-      if (to.getDate() < from.getDate()) {
-        finalTotalMonths = totalMonths - 1;
-      }
-      if (finalTotalMonths < 0) finalTotalMonths = 0;
-      
-      const totalDays = totalDaysExact;
-      const totalWeeks = Math.floor(totalDays / 7);
-      
-      // Additional correction for years/months/days if totalDays >= 0 but derived inconsistent due to leap year edge
-      // ensure that years, months reflect consistently with total months
-      if (finalTotalMonths >= 0 && years >= 0) {
-        // Re-adjust months from finalTotalMonths if needed for extreme month boundary
-        const correctedYears = Math.floor(finalTotalMonths / 12);
-        const correctedMonths = finalTotalMonths % 12;
-        // if both consistent, we keep the original calculated. but we also recompute days from total days minus (correctedYears*365 + something...)
-        // Instead we trust our previous days because we used month day borrowing.
-        // However for ultimate UI confidence, we can override years & months with corrected from total months value to reflect exactly month count
-        // but to guarantee months never exceed 11 and days correct relative to last month, we recalc days difference from the "adjusted start"
+      if (totalMonths >= 0 && years >= 0) {
+        const correctedYears = Math.floor(totalMonths / 12);
+        const correctedMonths = totalMonths % 12;
         if (correctedYears !== years || correctedMonths !== months) {
-          // in edge-cases like Jan 31 to Mar 2 -> months calculation mismatch, adopt corrected
           years = correctedYears;
           months = correctedMonths;
-          // recalc days using the new anchor:
           const anchorDate = new Date(from);
           anchorDate.setFullYear(from.getFullYear() + years);
           anchorDate.setMonth(from.getMonth() + months);
@@ -422,119 +512,16 @@
           if (recomputedDays >= 0 && recomputedDays < 32) days = recomputedDays;
         }
       }
-      
-      // Final clamp: days should never be negative after all
       if (days < 0) days = 0;
-      
       return {
         years: years >= 0 ? years : 0,
         months: months >= 0 ? months : 0,
-        days: days >= 0 ? days : 0,
-        totalMonths: finalTotalMonths >= 0 ? finalTotalMonths : 0,
-        totalDays: totalDays >= 0 ? totalDays : 0,
-        totalWeeks: totalWeeks >= 0 ? totalWeeks : 0,
+        days: days,
+        totalMonths: totalMonths,
+        totalDays: totalDaysExact,
+        totalWeeks: totalWeeks,
         isNegative: false
       };
-    }
-
-    // Format number with comma for thousands if >999
-    function formatNumber(num) {
-      return num.toLocaleString();
-    }
-
-    // Helper to get ordinal suffix for day display sometimes (optional)
-    function getDaySuffix(day) {
-      if(day > 3 && day < 21) return 'th';
-      switch(day % 10) {
-        case 1: return 'st';
-        case 2: return 'nd';
-        case 3: return 'rd';
-        default: return 'th';
-      }
-    }
-
-    // Update UI fully with age data
-    function updateAgeDisplay() {
-      const dobRaw = dobInput.value;
-      const asOfRaw = asOfDateInput.value;
-
-      if (!dobRaw) {
-        showError("Please select your birth date 🌸");
-        return;
-      }
-      if (!asOfRaw) {
-        showError("Please select the 'as of' date");
-        return;
-      }
-
-      const birthDate = new Date(dobRaw);
-      const targetDate = new Date(asOfRaw);
-
-      if (isNaN(birthDate.getTime())) {
-        showError("Invalid birth date format");
-        return;
-      }
-      if (isNaN(targetDate.getTime())) {
-        showError("Invalid reference date");
-        return;
-      }
-
-      // Additional logical future birth check
-      if (birthDate > targetDate) {
-        // future birth scenario
-        const result = computePreciseAge(birthDate, targetDate);
-        if (result && result.isNegative) {
-          showError("✨ Birth date is after the reference date. Age cannot be negative. Please adjust.");
-          resetResultPlaceholder();
-          return;
-        }
-      }
-
-      const ageData = computePreciseAge(birthDate, targetDate);
-      if (!ageData || ageData.isNegative) {
-        showError("⏳ Oops! Birth date should be earlier than target date.");
-        resetResultPlaceholder();
-        return;
-      }
-
-      // show positive result
-      clearError();
-
-      // animate panel
-      resultPanel.style.opacity = '0';
-      resultPanel.style.transform = 'translateY(8px)';
-      
-      setTimeout(() => {
-        yearsSpan.innerText = ageData.years;
-        monthsSpan.innerText = formatNumber(ageData.totalMonths);
-        daysSpan.innerText = formatNumber(ageData.totalDays);
-        weeksSpan.innerText = formatNumber(ageData.totalWeeks);
-        
-        // Additional extra info: special message + next birthday / life stats
-        const nextBirthday = new Date(targetDate);
-        nextBirthday.setFullYear(targetDate.getFullYear());
-        nextBirthday.setMonth(birthDate.getMonth());
-        nextBirthday.setDate(birthDate.getDate());
-        
-        if (nextBirthday < targetDate) {
-          nextBirthday.setFullYear(targetDate.getFullYear() + 1);
-        }
-        const daysUntilNext = Math.ceil((nextBirthday - targetDate) / (1000 * 60 * 60 * 24));
-        
-        const preciseDescription = `🎂 You are ${ageData.years} year${ageData.years !== 1 ? 's' : ''}, ${ageData.months} month${ageData.months !== 1 ? 's' : ''}, and ${ageData.days} day${ageData.days !== 1 ? 's' : ''} old.`;
-        let extraHtml = `${preciseDescription} <span style="display:inline-block; margin-top:5px;">🎈 Next birthday in ${daysUntilNext} day${daysUntilNext !== 1 ? 's' : ''}`;
-        if (ageData.totalDays > 0) {
-          extraHtml += ` · ${Math.round(ageData.totalDays / 365.2422 * 10) / 10} solar cycles`;
-        }
-        extraHtml += `</span>`;
-        extraInfoDiv.innerHTML = extraHtml;
-        
-        // optional small extra zodiac/season vibe (cosmetic)
-        resultPanel.style.opacity = '1';
-        resultPanel.style.transform = 'translateY(0px)';
-        resultPanel.classList.add('animate-result');
-        setTimeout(() => resultPanel.classList.remove('animate-result'), 500);
-      }, 20);
     }
 
     function showError(message) {
@@ -544,7 +531,6 @@
       errorDiv.className = 'error-message';
       errorDiv.innerText = message;
       resultPanel.parentNode.insertBefore(errorDiv, resultPanel.nextSibling);
-      // also reset main values to neutral
       yearsSpan.innerText = '--';
       monthsSpan.innerText = '--';
       daysSpan.innerText = '--';
@@ -552,43 +538,47 @@
       extraInfoDiv.innerHTML = '⚠️ ' + message.split('.')[0];
       resultPanel.style.opacity = '1';
     }
-
-    function clearError() {
-      const err = document.querySelector('.error-message');
-      if (err) err.remove();
-    }
-
-    function resetResultPlaceholder() {
-      yearsSpan.innerText = '--';
-      monthsSpan.innerText = '--';
-      daysSpan.innerText = '--';
-      weeksSpan.innerText = '--';
-      extraInfoDiv.innerHTML = '✨ Provide valid dates to see your age journey';
-    }
-
-    // Event listeners
-    calculateBtn.addEventListener('click', () => {
-      updateAgeDisplay();
-    });
-
-    // Also allow realtime on enter? optional subtle: update when both dates exist on blur
-    dobInput.addEventListener('change', () => updateAgeDisplay());
-    asOfDateInput.addEventListener('change', () => updateAgeDisplay());
+    function clearError() { const err = document.querySelector('.error-message'); if(err) err.remove(); }
     
-    // initialize default "as of" to today
+    function updateAgeDisplay() {
+      const dobRaw = dobInput.value;
+      const asOfRaw = asOfDateInput.value;
+      if (!dobRaw || !asOfRaw) { showError("Please select both birth date and reference date."); return; }
+      const birthDate = new Date(dobRaw);
+      const targetDate = new Date(asOfRaw);
+      if (isNaN(birthDate.getTime()) || isNaN(targetDate.getTime())) { showError("Invalid date format."); return; }
+      if (birthDate > targetDate) { showError("Birth date cannot be after reference date."); return; }
+      const ageData = computePreciseAge(birthDate, targetDate);
+      if (!ageData || ageData.isNegative) { showError("Please ensure birth date is earlier."); return; }
+      clearError();
+      resultPanel.style.opacity = '0';
+      resultPanel.style.transform = 'translateY(8px)';
+      setTimeout(() => {
+        yearsSpan.innerText = ageData.years;
+        monthsSpan.innerText = ageData.totalMonths.toLocaleString();
+        daysSpan.innerText = ageData.totalDays.toLocaleString();
+        weeksSpan.innerText = ageData.totalWeeks.toLocaleString();
+        const nextBirthday = new Date(targetDate);
+        nextBirthday.setFullYear(targetDate.getFullYear());
+        nextBirthday.setMonth(birthDate.getMonth());
+        nextBirthday.setDate(birthDate.getDate());
+        if (nextBirthday < targetDate) nextBirthday.setFullYear(targetDate.getFullYear() + 1);
+        const daysUntilNext = Math.ceil((nextBirthday - targetDate) / (1000 * 60 * 60 * 24));
+        const preciseDesc = `🎂 You are ${ageData.years} year${ageData.years !== 1 ? 's' : ''}, ${ageData.months} month${ageData.months !== 1 ? 's' : ''}, ${ageData.days} day${ageData.days !== 1 ? 's' : ''} old.`;
+        extraInfoDiv.innerHTML = `${preciseDesc} <span style="display:inline-block; margin-top:5px;">🎈 Next birthday in ${daysUntilNext} day${daysUntilNext !== 1 ? 's' : ''} · ${Math.round(ageData.totalDays / 365.2422 * 10)/10} solar years</span>`;
+        resultPanel.style.opacity = '1';
+        resultPanel.style.transform = 'translateY(0px)';
+        resultPanel.classList.add('animate-result');
+        setTimeout(() => resultPanel.classList.remove('animate-result'), 500);
+      }, 20);
+    }
+    
+    calculateBtn.addEventListener('click', updateAgeDisplay);
+    dobInput.addEventListener('change', updateAgeDisplay);
+    asOfDateInput.addEventListener('change', updateAgeDisplay);
     setDefaultAsOfDate();
-    
-    // initial load: compute age for default values (1995-06-15 and today)
-    // ensure UI is populated
-    setTimeout(() => {
-      updateAgeDisplay();
-    }, 50);
-    
-    // make manual trigger on window load
-    window.addEventListener('load', () => {
-      setDefaultAsOfDate();
-      updateAgeDisplay();
-    });
+    setTimeout(() => updateAgeDisplay(), 60);
+    window.addEventListener('load', () => { setDefaultAsOfDate(); updateAgeDisplay(); });
   })();
 </script>
 </body>
